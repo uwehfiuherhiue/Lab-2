@@ -66,22 +66,57 @@ void equipment_menu(void) {
         }
         printf("HP: %d/%d | Stam: %d/%d\n", player->hp, player->max_hp, player->stamina, player->max_stamina);
         printf("[1] Надеть [2] Снять [0] Назад\nВыбор: ");
+        
         int choice;
-        if (scanf("%d", &choice) != 1) { int c; while ((c = getchar()) != '\n' && c != EOF) {} continue; }
+        if (scanf("%d", &choice) != 1) { 
+            int c; while ((c = getchar()) != '\n' && c != EOF) {} 
+            printf("Ошибка: введите число!\n");
+            continue; 
+        }
+        
         if (choice == 0) return;
+        
         if (choice == 1) {
             EquipItem new_item;
             printf("Название: "); scanf("%63s", new_item.name);
-            printf("Тип (0-Голова, 1-Тело, 2-Обувь): "); int t; scanf("%d", &t);
+            
+            printf("Тип (0-Голова, 1-Тело, 2-Обувь): ");
+            int t;
+            if (scanf("%d", &t) != 1) { 
+                int c; while ((c = getchar()) != '\n' && c != EOF) {} 
+                printf("Ошибка: введите число!\n");
+                continue; 
+            }
             if (t < 0 || t >= EQUIP_SLOT_COUNT) { printf("Неверный тип.\n"); continue; }
             new_item.type = (EquipType)t;
-            printf("Бонус к max HP: "); scanf("%d", &new_item.bonus_max_hp);
-            printf("Бонус к max Stamina: "); scanf("%d", &new_item.bonus_max_stamina);
+            
+            printf("Бонус к max HP: ");
+            if (scanf("%d", &new_item.bonus_max_hp) != 1) { 
+                int c; while ((c = getchar()) != '\n' && c != EOF) {} 
+                printf("Ошибка: введите число!\n");
+                continue; 
+            }
+            
+            printf("Бонус к max Stamina: ");
+            if (scanf("%d", &new_item.bonus_max_stamina) != 1) { 
+                int c; while ((c = getchar()) != '\n' && c != EOF) {} 
+                printf("Ошибка: введите число!\n");
+                continue; 
+            }
+            
             equip_item(player->equipment, &player->max_hp, &player->hp, &player->max_stamina, &player->stamina, new_item);
             printf("Надето: %s\n", new_item.name);
+            
         } else if (choice == 2) {
-            printf("Какой слот снять (0-Голова, 1-Тело, 2-Обувь): "); int t; scanf("%d", &t);
+            printf("Какой слот снять (0-Голова, 1-Тело, 2-Обувь): ");
+            int t;
+            if (scanf("%d", &t) != 1) { 
+                int c; while ((c = getchar()) != '\n' && c != EOF) {} 
+                printf("Ошибка: введите число!\n");
+                continue; 
+            }
             if (t < 0 || t >= EQUIP_SLOT_COUNT) { printf("Неверный слот.\n"); continue; }
+            
             if (unequip_item(player->equipment, &player->max_hp, &player->hp, &player->max_stamina, &player->stamina, (EquipType)t))
                 printf("Снято.\n");
         }

@@ -23,6 +23,12 @@ void create_or_recreate_player(void) {
     player->hp = player->max_hp = 100;
     player->stamina = player->max_stamina = 50;
     player->gold = 0; 
+    
+    // --- ДОБАВЛЕНО ДЛЯ 6-Й ЛАБЫ ---
+    player->attack = 5;
+    player->defense = 2;
+    // ------------------------------
+    
     player->x = player->y = 0;
     
     for (int i = 0; i < INVENTORY_SIZE; i++) {
@@ -41,6 +47,11 @@ void show_card(void) {
     
     printf("\n=== Карточка: %s ===\n", player->name);
     printf("HP: %d/%d | Stam: %d/%d | Gold: %d\n", player->hp, player->max_hp, player->stamina, player->max_stamina, player->gold);
+    
+    // --- ДОБАВЛЕНО ДЛЯ 6-Й ЛАБЫ ---
+    printf("Атака: %d | Защита: %d\n", player->attack, player->defense);
+    // ------------------------------
+    
     printf("Реальное время: %02d.%02d.%04d %02d:%02d\n", t->tm_mday, t->tm_mon+1, t->tm_year+1900, t->tm_hour, t->tm_min);
     
     printf("Инвентарь:\n");
@@ -60,6 +71,7 @@ void show_card(void) {
         }
     }
 }
+
 void time_menu(void) {
     while (1) {
         printf("\n[1] Часы  [2] Ждать  [3] Спать  [0] Назад\nВыбор: ");

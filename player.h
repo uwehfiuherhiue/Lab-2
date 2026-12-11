@@ -32,6 +32,8 @@ typedef struct Player {
     int stamina;
     int max_stamina;
     int gold;
+    int attack;
+    int defense;
     int x;
     int y;
     int inventory[INVENTORY_SIZE];
