@@ -28,4 +28,9 @@ void print_map(Map* map, int depth);
 void print_hud(Map* map, int depth);
 void update_monsters(Map *map, Player *player);
 
+void monster_attack(Player *player, Entity *e);
+int player_attack(Player *player, Entity *e);
+void player_move(Map *map, Player *player, int dx, int dy);
+void spawn_monster(Map *map, int x, int y, int depth);
+
 #endif

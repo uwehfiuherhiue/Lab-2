@@ -25,7 +25,7 @@ static void write_adventure_log(int depth) {
 }
 
 static void emergency_evacuation(int depth) {
-    player->stamina = 0; // Фикс отрицательной выносливости
+    player->stamina = 0;
     int lost = player->gold / 2;
     player->gold -= lost;
     printf("\n=== ЭВАКУАЦИЯ ===\nГерой упал без сил! Спасатели забрали %d золота.\n", lost);
